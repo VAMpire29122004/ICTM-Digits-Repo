@@ -23,6 +23,10 @@ from core import REGISTRY, SPEC_BY_KEY, TEAM_NG, TEAM_OG
 st.set_page_config(page_title="OGs vs NewGen: can you fool the machines?", page_icon="✍️",
                    layout="wide", initial_sidebar_state="collapsed")
 
+if getattr(core, "APP_VERSION", None) != "v2.1":
+    st.error("Setup problem: core.py in the repository is out of date. Please upload the v2.1 core.py.")
+    st.stop()
+
 # ------------------------------------------------------------------ config
 SHEET_NAME = "MNIST_Feedback_Data"   # only used if no `gsheet_id` secret is set
 WORKSHEET = "v2_all_models"
@@ -223,6 +227,15 @@ def inspect_model(spec, model, gray28, pred):
             st.warning("Couldn't draw this network.")
 
 
+def digit_picker(key):
+    st.markdown("**Which digit did you draw?**")
+    if hasattr(st, "segmented_control"):
+        return st.segmented_control("Which digit did you draw?", list(range(10)), selection_mode="single",
+                                    default=None, key=key, label_visibility="collapsed")
+    return st.radio("Which digit did you draw?", list(range(10)), index=None, horizontal=True, key=key,
+                    label_visibility="collapsed")
+
+
 def hero():
     st.markdown('<div class="hero"><h1>✍️ OGs vs NewGen: can you fool the machines?</h1>'
                 '<p>6 old-school models (random forest, SVM…) face 7 neural networks. '
@@ -240,7 +253,7 @@ if page == NAV[0]:
     if not loaded:
         st.error("The models are unavailable right now. Please try again later.")
         st.stop()
-    left, right = st.columns([1, 2])
+    left, right = st.columns([5, 7])
     result = ss.result
 
     with left:
@@ -251,8 +264,7 @@ if page == NAV[0]:
             mode = st.radio("Mode", ["😊 Normal", "😈 Fool mode"], horizontal=True, key=f"mode_{ss.canvas_key}",
                             help="Fool mode: draw a digit in a tricky or unusual style to stump the models. "
                                  "Still label it honestly!")
-            label = st.radio("Which digit did you draw?", list(range(10)), index=None, horizontal=True,
-                             key=f"label_{ss.canvas_key}")
+            label = digit_picker(f"label_{ss.canvas_key}")
             if st.button("⚔️ Battle!", type="primary", disabled=label is None):
                 if canvas.image_data is None:
                     st.warning("Draw a digit first!")
