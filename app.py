@@ -39,7 +39,7 @@ NAV = ["⚔️ Battle", "🏆 Leaderboard", "🖼️ Gallery", "ℹ️ About"]
 
 st.markdown("""
 <style>
-.block-container {padding-top: 1.4rem; max-width: 1200px;}
+.block-container {padding-top: 4.5rem; max-width: 1200px;}
 .hero h1 {font-size: 2.1rem; margin: 0 0 .2rem 0; line-height: 1.15;}
 .hero p {opacity: .8; margin: 0 0 .6rem 0;}
 .pill {display:inline-block; padding:.15rem .7rem; border-radius:999px; font-size:.85rem; margin-right:.4rem;
