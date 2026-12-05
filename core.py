@@ -227,7 +227,7 @@ def build_log_row(*, session_id, mode, stroke_width, label, gray28, preds, now=N
         "stroke_width": stroke_width,
         "label": int(label),
         "pixels": pixels_to_json(gray28),
-        "quality": "|".join(quality_flags(gray28)),
+        "quality": "|".join(quality_flags(gray28)) or "ok",
         "moderation": "",
     }
     for spec in REGISTRY:

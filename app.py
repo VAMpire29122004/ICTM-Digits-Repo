@@ -396,7 +396,7 @@ elif page == NAV[2]:
             t = core.n_correct_table(df)
             mod = df.get("moderation", "").astype(str).str.strip().str.lower()
             q = df.get("quality", "").astype(str).str.strip()
-            auto = (mod == "") & (q == "") & (t.n_correct >= 3) & (df["mode"] == "natural")
+            auto = (mod == "") & q.isin(["", "ok"]) & (t.n_correct >= 3) & (df["mode"] == "natural")
             df = df[(mod == "approve") | auto].iloc[::-1].head(24)
             t = t.loc[df.index]
     else:
