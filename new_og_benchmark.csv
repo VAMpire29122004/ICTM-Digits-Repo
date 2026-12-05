@@ -1,0 +1,4 @@
+model,mnist_test_acc,shifted_acc,latency_ms,file_mb,fit_seconds
+knn,0.976,0.4306,4.2,11.4,0
+svm,0.9868,0.474,1.1,2.7,24
+hgb,0.9805,0.4728,22.7,2.6,309

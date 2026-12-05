@@ -1,0 +1,10 @@
+streamlit
+numpy
+opencv-python-headless
+joblib
+matplotlib
+tensorflow
+streamlit-drawable-canvas
+gspread
+google-auth
+scikit-learn==1.6.1

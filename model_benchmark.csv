@@ -1,0 +1,11 @@
+file,size_mb,type,params,mnist_test_acc,shifted_acc,latency_ms,regressor_like
+L1R10_L2sig18_L3R24_L4R6_L3smax10.keras,0.1,Keras,8724.0,0.9294,0.3602,47.8,False
+L1R128_L2sig128_L3smax10.keras,1.4,Keras,118282.0,0.9793,0.4958,48.4,False
+L1R256_L2tanh128_L4R256_L4smax10.keras,3.3,Keras,269450.0,0.8883,0.3021,59.3,False
+L1R264_L2sig264_L3smax10.keras,3.4,Keras,279850.0,0.9763,0.4954,67.8,False
+L1R2_L2R4_L3sig6_L4R8_L3smax10.keras,0.1,Keras,1758.0,0.6374,0.2106,64.4,False
+en_model_mnistdataset.joblib,0.1,SGDClassifier,,0.9158,0.3189,0.1,False
+l1_model_mnistdataset.joblib,0.1,LogisticRegression,,0.9271,0.3299,0.1,False
+model_1_cnn.keras,1.1,Keras,87322.0,0.9876,0.5721,65.7,False
+model_2_cnn.keras,0.2,Keras,14378.0,0.9858,0.7253,53.4,False
+rf_model_mnistdataset.joblib,46.0,RandomForestClassifier,,0.9707,0.4182,38.8,False
